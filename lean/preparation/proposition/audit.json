@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With positive variance the original mean lies strictly inside the interval. At ab=1 the nonnegative product has expectation zero, hence the law is concentrated on the endpoints.",
+      "clause": "normalized-domain",
+      "conclusion": "Integrating (Y+a)(b−Y)≥0 gives ab≥1. Conversely, a two-point law with the prescribed moments exists for every positive pair satisfying that inequality.",
+      "definitions": "The pushforward by Y=(X−m)/σ sends the original law to a Borel law with mean zero and second raw moment one. Its nth raw moment is the original standardized central moment.",
+      "dependencies": "Mathlib.Probability.Moments.Basic supplies integration over real Borel probability measures. The standardized central moment convention follows v2 Eqs. (1)–(2).",
+      "hypotheses": "The support test holds almost everywhere on the closed interval. Boundedness and a probability mass of one make each power integrable, and σ is strictly positive.",
+      "nonvacuity": "At a=b=1, the equal-mass law on −1 and 1 is admissible. At a=b=√2, both two-point and three-point laws meet the same conditions.",
+      "quantifiers": "The interval distances a and b vary over positive reals with ab at least one. The inequalities compare against every Borel probability measure with those normalized data.",
+      "scope_and_credit": "Meer and Weeks use population moments and support bounds. Positive affine rescaling preserves their standardized moments and extends the distance formula to intervals with mean zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ab=1 the permitted parameter interval is a singleton. Its two atoms are exactly the endpoints, and the formula is defined there.",
+      "clause": "two-point-attainment",
+      "conclusion": "The Lean expression is the expectation of the nth power under that law. With z=1/d, multiplying Eq. (43) by 1+z² telescopes to zⁿ+(−1)ⁿz^(2−n).",
+      "definitions": "The atoms are −d and 1/d. Mean zero and variance one force the product of their absolute distances to be one and fix their masses at 1/(1+d²) and d²/(1+d²).",
+      "dependencies": "The identity follows from v2 §3.3 Eqs. (40)–(43) and Appendix B. The journal version retains Eq. (43) and its derivation.",
+      "hypotheses": "The interval constraint makes d positive, and both atom masses are positive and sum to one. Both atoms then lie in [−a,b].",
+      "nonvacuity": "For every feasible interval one may take d=a, because the inverse of a is at most b. That choice gives a probability law with the required moments.",
+      "quantifiers": "For each admissible interval, d ranges over the entire closed interval from 1/b to a. Every two-point law with these normalized data has a unique such d.",
+      "scope_and_credit": "Meer and Weeks compute Eq. (43) for bidisperse distributions. The closed-form expression in Lean evaluates the same moment using standardized endpoint distances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ab=1 every admissible law has the endpoint masses of the unique two-point law, so both comparisons hold for that interval.",
+      "clause": "extremum-comparison",
+      "conclusion": "The relation ≤ gives a minimum attained by that witness. With ≥ the same predicate means that a two-point law attains the maximum.",
+      "definitions": "The comparison is between the attainable moment of the two-point witness and the integral of x to the nth power under an arbitrary admissible probability law.",
+      "dependencies": "This comparison uses Set.Icc, almost-everywhere bounds and Mathlib integrals. The two-point expectation is given independently by the atom and mass calculation.",
+      "hypotheses": "The witness and every competitor share the almost-sure support interval, zero mean and unit variance. The two-point witness is encoded by its parameter and moment formula.",
+      "nonvacuity": "Every admissible d explicitly defines a valid probability law. The competitor class includes this same law, giving equality when it is tested against itself.",
+      "quantifiers": "At fixed order and interval the existential d precedes quantification over all competing laws. Each direction can choose its own witness.",
+      "scope_and_credit": "V2 p. 2 and §4 ask about extending the bidisperse extrema to arbitrary distributions. The frozen manuscript specifies the compact-interval form of the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order four is included. At all orders the boundary ab=1 admits a two-point maximizer, which is consistent with failure of the universal maximum statement at even orders.",
+      "clause": "order-and-direction",
+      "conclusion": "The lower direction requires attainment at every order and interval. The upper direction at an even order fails if some feasible interval admits no two-point maximizer.",
+      "definitions": "Odd n is natural-number parity. The two uses of HasTwoPointBound specialize the relation to ≤ and ≥, respectively.",
+      "dependencies": "V2 §3.3 supplies the two-point formula and compares orders inside that family. Lean imports Mathlib.Probability.Moments.Basic and states the order classification as a proposition.",
+      "hypotheses": "The order threshold omits skewness, and each bound retains the normalized domain and witness interval. All orders start at or above the fourth standardized moment.",
+      "nonvacuity": "At a=b=√2, the law of masses 1/4, 1/2 and 1/4 at −√2, 0 and √2 exceeds every two-point competitor for any even order at least four. The strict comparison follows from |x|ⁿ<(√2)^(n−2)x² at interior nonzero points.",
+      "quantifiers": "For each natural order at least four, the minimum statement holds at every feasible interval. The whole universal maximum statement is equivalent to oddness at that order.",
+      "scope_and_credit": "The parity classification is the frozen manuscript’s formulation of the broader question by David J. Meer and Eric R. Weeks. The two fixed TrureTuring declarations address order-five inequalities and the Eq. (39) order-four upper counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31e88a513a908a305aaa79f73217c1955fba658856a69aa3f52b8efe56815991",
+  "repository": "lean4human/L4H-20261209-045301-1505-MeerWeeksHigherStandardizedMomentExtrema",
+  "reviewer_operation": "site-review-yhAvfX8QzX133yLkSyzIp4eklxoXjTZwAKu9odqcoI8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The arXiv v2 PDF and journal version identify David J. Meer and Eric R. Weeks, give the bidisperse identity and state the general extension question. The frozen manuscript explicitly formulates that question as a classification of all orders n≥4 and both directions at fixed compact support, mean and positive variance. Positive affine normalization preserves Dₙ, and the two-point parameter interval gives an attaining law for each admissible d. The Lean comparison places that witness before all competing laws and applies the oddness equivalence to the universal maximum assertion. The fourth-order Eq. (39) item and the one-sided fifth-order Eq. (44) item concern their own fixed orders. The separate §4 suggestion about relationships between Dₙ and Dₘ supplies no specified inequality for this target. The published input and frozen Lean file agree byte for byte, and the related fixed declarations cover those individual orders.",
+  "source_digest": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95",
+  "target_id": "proposition"
+}

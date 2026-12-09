@@ -24,6 +24,30 @@
           "value": "这个分类确定了固定支撑界、均值和方差后，标准化矩的最小值和最大值分别在哪些阶数可由两点分布达到。"
         }
       },
+      "review": {
+        "boundary_cases": "At ab=1 the law is concentrated on the endpoints, with both comparisons attained. At ab>1 an even order fails universal upper attainment when a single feasible interval has no two-point maximizer.",
+        "correspondence": {
+          "conclusion": "For every order at least four, a two-point law attains the minimum for all feasible data. Two-point attainment of the maximum for all feasible data is equivalent to the order being odd.",
+          "correspondence": "Positive affine normalization preserves standardized moments. The parameter interval gives exactly the admissible two-point laws, and the comparison to all admissible laws supplies attainment in the two directions. The bilingual publication and the frozen Lean file agree on the quantifier over intervals.",
+          "definitions": "The standardized central moment Dₙ equals the raw nth moment after shifting by the mean and dividing by the positive standard deviation. The feasible two-point law is specified by d and its two positive atom masses.",
+          "hypotheses": "The measures are Borel probability laws on the reals supported almost everywhere in a fixed compact interval. After normalization the mean is zero, variance one and the positive support distances satisfy ab≥1.",
+          "reviewer": "site-review-yhAvfX8QzX133yLkSyzIp4eklxoXjTZwAKu9odqcoI8",
+          "scope": "The parity classification sharpens the general extension question for compact intervals and is attributed to the frozen formulation. Eq. (39), Eq. (44) and the separate question about relations between Dₙ and Dₘ have their own scopes.",
+          "source_statement": "ArXiv:2308.05006v2 p. 2 asks about extending bidisperse extrema to all distributions. Section 3.3, pp. 9–10, gives the two-point identity (43), conjectures the fifth-order comparisons and analyzes parity inside the two-point family. Section 4, p. 11, asks for counterexamples."
+        },
+        "dependencies": "ArXiv v2 Eqs. (1)–(2), (40)–(46), Appendix B and §4, with the matching journal passages. The frozen Lean target compiled locally under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural orders n≥4, positive real interval distances, real Borel probability measures, real moments and a closed real interval for the two-point parameter.",
+        "evidence": {
+          "audit_sha256": "e8414be8994758751b373bc404cea98a93c9442f737188c1ce23020e5b381969",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31e88a513a908a305aaa79f73217c1955fba658856a69aa3f52b8efe56815991"
+        },
+        "nonvacuity": "At every feasible interval, d=a defines a normalized two-point law with the prescribed moments. The closed support domain ensures integrability of every polynomial moment.",
+        "preparer": "site-publication-d9ea7f332dcb94f699356d6d8b4ee3cb94ed72ac",
+        "reviewer": "site-review-yhAvfX8QzX133yLkSyzIp4eklxoXjTZwAKu9odqcoI8",
+        "source_sha256": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95",
+        "target_digest": "9c9b90e1ebd4821bf737d4c1b99fb9b623808de67c25e20f5ce9ccdd5726ec1f"
+      },
       "source": {
         "authors": [
           "David J. Meer",
@@ -35,7 +59,7 @@
         "revision": "d9ea7f332dcb94f699356d6d8b4ee3cb94ed72ac",
         "sha256": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c9b90e1ebd4821bf737d4c1b99fb9b623808de67c25e20f5ce9ccdd5726ec1f"
     }
   }
