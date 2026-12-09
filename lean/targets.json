@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-045301-1505-MeerWeeksHigherStandardizedMomentExtrema",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge4$, fix the mean $m$, positive variance $\\sigma^2$, and an almost-sure support interval $[L,U]$ for a real probability law. Write $D_n=\\mathbb E[(X-m)^n]/\\sigma^n$. In which orders can a two-point law with these same data attain the minimum or maximum of $D_n$ over all the admissible laws?\n\nWith $Y=(X-m)/\\sigma$, put $a=(m-L)/\\sigma$ and $b=(U-m)/\\sigma$. Every admissible two-point law for $Y$ has atoms $-d$ and $1/d$ with masses $1/(1+d^2)$ and $d^2/(1+d^2)$, where $1/b\\le d\\le a$. Its standardized moment is the value of Eq. (43) at $z=1/d$,\n$$\nB_n(d)=\\frac{(-d)^n+d^2(1/d)^n}{1+d^2}.\n$$\nThe paper asks whether the extrema from the two-point family extend to arbitrary laws. This problem formulates that question as a classification by order and by direction. The claim to verify is that, for every $n\\ge4$, some such $B_n(d)$ attains the minimum for every feasible choice of $a,b$. Some such $B_n(d)$ attains the maximum for every feasible choice of $a,b$ exactly when $n$ is odd.",
+          "title": "Meer–Weeks two-point extremal bounds for higher standardized moments",
+          "value": "The classification identifies when support bounds, mean and variance suffice for two-point laws to attain the smallest or largest standardized moment among all distributions with those data."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge4$，固定实概率律的均值 $m$、正方差 $\\sigma^2$ 及几乎处处支撑区间 $[L,U]$，记 $D_n=\\mathbb E[(X-m)^n]/\\sigma^n$。哪些阶数满足：对每组可行的数据，都有符合这些数据的两点分布在所有允许的概率律中达到 $D_n$ 的最小值或最大值？\n\n令 $Y=(X-m)/\\sigma$，$a=(m-L)/\\sigma$，$b=(U-m)/\\sigma$。每个允许的 $Y$ 的两点分布取值为 $-d$ 和 $1/d$，相应概率为 $1/(1+d^2)$ 和 $d^2/(1+d^2)$，其中 $1/b\\le d\\le a$。它的标准化矩等于式 (43) 在 $z=1/d$ 处的值\n$$\nB_n(d)=\\frac{(-d)^n+d^2(1/d)^n}{1+d^2}.\n$$\n原文询问两点分布的极值能否推广到任意分布。本题按阶数及上下界将这一提问写成分类问题。待验证的命题如下。每个 $n\\ge4$ 的最小值都能由两点分布达到。对每组可行的 $a,b$，最大值均能由两点分布达到，当且仅当 $n$ 为奇数。",
+          "title": "Meer–Weeks 高阶标准化矩的两点分布极值界",
+          "value": "这个分类确定了固定支撑界、均值和方差后，标准化矩的最小值和最大值分别在哪些阶数可由两点分布达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David J. Meer",
+          "Eric R. Weeks"
+        ],
+        "locator": "arXiv:2308.05006v2, p. 2 introduction (general extremality conjecture), §3.3 pp. 9–10 (two-point identity (43), fifth-order conjecture (44), and two-point parity analysis (45)–(46)), and §4 p. 11 (question about counterexamples). The order-by-order classification formulates the general question for compact support intervals.",
+        "path": "README.md",
+        "prior_credit": "Meer and Weeks derived the two-point moment identity (43), studied odd and even orders inside the two-point family, and asked whether these extrema extend to arbitrary laws. Section 3.3 explicitly states the two fifth-order directions, and §4 asks for counterexamples in general. At the cited fixed TrureTuring commit, BoundedFifthMomentLimit.result proves both one-sided fifth-order inequalities, and BoundedKurtosisLimitRefutation.result refutes the two-sided fourth-order assertion via its first upper bound.",
+        "revision": "d9ea7f332dcb94f699356d6d8b4ee3cb94ed72ac",
+        "sha256": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95"
+      },
+      "state": "preparing",
+      "target_digest": "9c9b90e1ebd4821bf737d4c1b99fb9b623808de67c25e20f5ce9ccdd5726ec1f"
+    }
+  }
 }
