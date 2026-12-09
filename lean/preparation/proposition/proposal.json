@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use Borel probability laws on $\\mathbb R$ with $L\\le X\\le U$ almost surely, $L<m<U$, and $\\sigma>0$. In the normalized coordinates used in Lean, the mean is zero, the variance is one, $a,b>0$, and feasibility is $ab\\ge1$. The support is contained almost surely in $[-a,b]$. The interval is bounded and all absolute moments are finite.",
+      "id": "normalized-domain",
+      "lean_fragment": "  ∀ a b : ℝ, 0 < a → 0 < b → 1 ≤ a * b →\n    ∃ d ∈ Set.Icc b⁻¹ a, ∀ (P : Measure ℝ) [IsProbabilityMeasure P],\n      (∀ᵐ x ∂P, -a ≤ x ∧ x ≤ b) →\n      (∫ x : ℝ, x ∂P) = 0 → (∫ x : ℝ, x ^ 2 ∂P) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $Y=(X-m)/\\sigma$, put $a=(m-L)/\\sigma$ and $b=(U-m)/\\sigma$. Every admissible two-point law for $Y$ has atoms $-d$ and $1/d$ with masses $1/(1+d^2)$ and $d^2/(1+d^2)$, where $1/b\\le d\\le a$. Its standardized moment is the value of Eq. (43) at $z=1/d$,\n$$\nB_n(d)=\\frac{(-d)^n+d^2(1/d)^n}{1+d^2}.\n$$",
+      "id": "two-point-attainment",
+      "lean_fragment": "noncomputable def MeerWeeks.twoPointMoment (n : ℕ) (d : ℝ) : ℝ :=\n  ((-d) ^ n + d ^ 2 * (d⁻¹) ^ n) / (1 + d ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In which orders can a two-point law with these same data attain the minimum or maximum of $D_n$ over all the admissible laws?",
+      "id": "extremum-comparison",
+      "lean_fragment": "def MeerWeeks.HasTwoPointBound (n : ℕ) (rel : ℝ → ℝ → Prop) : Prop :=\n  ∀ a b : ℝ, 0 < a → 0 < b → 1 ≤ a * b →\n    ∃ d ∈ Set.Icc b⁻¹ a, ∀ (P : Measure ℝ) [IsProbabilityMeasure P],\n      (∀ᵐ x ∂P, -a ≤ x ∧ x ≤ b) →\n      (∫ x : ℝ, x ∂P) = 0 → (∫ x : ℝ, x ^ 2 ∂P) = 1 →\n      rel (MeerWeeks.twoPointMoment n d) (∫ x : ℝ, x ^ n ∂P)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claim to verify is that, for every $n\\ge4$, some such $B_n(d)$ attains the minimum for every feasible choice of $a,b$. Some such $B_n(d)$ attains the maximum for every feasible choice of $a,b$ exactly when $n$ is odd.",
+      "id": "order-and-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    MeerWeeks.HasTwoPointBound n (· ≤ ·) ∧\n      (MeerWeeks.HasTwoPointBound n (· ≥ ·) ↔ Odd n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9ea7f332dcb94f699356d6d8b4ee3cb94ed72ac",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a classification of two-point attainment at each order n≥4. Its lower bound requires a two-point minimizer on every feasible interval, and its upper bound asserts that uniform two-point attainment holds exactly at odd orders.",
+      "credit": "David J. Meer and Eric R. Weeks derived the two-point identity in Eq. (43) and asked about arbitrary laws in the introduction and §4. The order classification is the formulation in the frozen manuscript. TrureTuring supplies the order-five one-sided inequalities and a counterexample to the first upper bound in Eq. (39).",
+      "motivation": "With the mean, positive variance and bounded support fixed, two-point laws give explicit candidate extrema for standardized moments. Meer and Weeks ask whether those extrema extend to arbitrary laws.",
+      "statement": "For each integer $n\\ge4$, fix the mean $m$, positive variance $\\sigma^2$, and an almost-sure support interval $[L,U]$ for a real probability law. Write $D_n=\\mathbb E[(X-m)^n]/\\sigma^n$. In which orders can a two-point law with these same data attain the minimum or maximum of $D_n$ over all the admissible laws?\n\nWith $Y=(X-m)/\\sigma$, put $a=(m-L)/\\sigma$ and $b=(U-m)/\\sigma$. Every admissible two-point law for $Y$ has atoms $-d$ and $1/d$ with masses $1/(1+d^2)$ and $d^2/(1+d^2)$, where $1/b\\le d\\le a$. Its standardized moment is the value of Eq. (43) at $z=1/d$,\n$$\nB_n(d)=\\frac{(-d)^n+d^2(1/d)^n}{1+d^2}.\n$$\nThe paper asks whether the extrema from the two-point family extend to arbitrary laws. This problem formulates that question as a classification by order and by direction. The claim to verify is that, for every $n\\ge4$, some such $B_n(d)$ attains the minimum for every feasible choice of $a,b$. Some such $B_n(d)$ attains the maximum for every feasible choice of $a,b$ exactly when $n$ is odd.",
+      "title": "Meer–Weeks two-point extremal bounds for higher standardized moments"
+    },
+    "zh": {
+      "contribution": "题面把两点分布能否达到极值按阶数和方向表述为分类。对每个 n≥4，要求每个可行区间上的最小值均可由两点分布达到。对每个可行区间都能由两点分布达到最大值，当且仅当该阶数为奇数。",
+      "credit": "David J. Meer 与 Eric R. Weeks 推导了式 (43) 的两点分布恒等式，并在引言及 §4 提出推广问题。按阶数分类是冻结稿对该问题的表述。TrureTuring 证明了五阶的两个单侧不等式，并给出了违反式 (39) 第一段上界的反例。",
+      "motivation": "固定均值、正方差和有界支撑区间后，两点分布给出标准化矩的显式候选极值。Meer 与 Weeks 询问这些极值能否推广到任意概率律。",
+      "statement": "对每个整数 $n\\ge4$，固定实概率律的均值 $m$、正方差 $\\sigma^2$ 及几乎处处支撑区间 $[L,U]$，记 $D_n=\\mathbb E[(X-m)^n]/\\sigma^n$。哪些阶数满足：对每组可行的数据，都有符合这些数据的两点分布在所有允许的概率律中达到 $D_n$ 的最小值或最大值？\n\n令 $Y=(X-m)/\\sigma$，$a=(m-L)/\\sigma$，$b=(U-m)/\\sigma$。每个允许的 $Y$ 的两点分布取值为 $-d$ 和 $1/d$，相应概率为 $1/(1+d^2)$ 和 $d^2/(1+d^2)$，其中 $1/b\\le d\\le a$。它的标准化矩等于式 (43) 在 $z=1/d$ 处的值\n$$\nB_n(d)=\\frac{(-d)^n+d^2(1/d)^n}{1+d^2}.\n$$\n原文询问两点分布的极值能否推广到任意分布。本题按阶数及上下界将这一提问写成分类问题。待验证的命题如下。每个 $n\\ge4$ 的最小值都能由两点分布达到。对每组可行的 $a,b$，最大值均能由两点分布达到，当且仅当 $n$ 为奇数。",
+      "title": "Meer–Weeks 高阶标准化矩的两点分布极值界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-045301-1505-MeerWeeksHigherStandardizedMomentExtrema",
+  "review_scope": {
+    "boundary_cases": "At ab=1 the law is concentrated on the endpoints, with both comparisons attained. At ab>1 an even order fails universal upper attainment when a single feasible interval has no two-point maximizer.",
+    "correspondence": {
+      "conclusion": "For every order at least four, a two-point law attains the minimum for all feasible data. Two-point attainment of the maximum for all feasible data is equivalent to the order being odd.",
+      "correspondence": "Positive affine normalization preserves standardized moments. The parameter interval gives exactly the admissible two-point laws, and the comparison to all admissible laws supplies attainment in the two directions. The bilingual publication and the frozen Lean file agree on the quantifier over intervals.",
+      "definitions": "The standardized central moment Dₙ equals the raw nth moment after shifting by the mean and dividing by the positive standard deviation. The feasible two-point law is specified by d and its two positive atom masses.",
+      "hypotheses": "The measures are Borel probability laws on the reals supported almost everywhere in a fixed compact interval. After normalization the mean is zero, variance one and the positive support distances satisfy ab≥1.",
+      "reviewer": "site-review-yhAvfX8QzX133yLkSyzIp4eklxoXjTZwAKu9odqcoI8",
+      "scope": "The parity classification sharpens the general extension question for compact intervals and is attributed to the frozen formulation. Eq. (39), Eq. (44) and the separate question about relations between Dₙ and Dₘ have their own scopes.",
+      "source_statement": "ArXiv:2308.05006v2 p. 2 asks about extending bidisperse extrema to all distributions. Section 3.3, pp. 9–10, gives the two-point identity (43), conjectures the fifth-order comparisons and analyzes parity inside the two-point family. Section 4, p. 11, asks for counterexamples."
+    },
+    "dependencies": "ArXiv v2 Eqs. (1)–(2), (40)–(46), Appendix B and §4, with the matching journal passages. The frozen Lean target compiled locally under Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural orders n≥4, positive real interval distances, real Borel probability measures, real moments and a closed real interval for the two-point parameter.",
+    "nonvacuity": "At every feasible interval, d=a defines a normalized two-point law with the prescribed moments. The closed support domain ensures integrability of every polynomial moment.",
+    "preparer": "site-publication-d9ea7f332dcb94f699356d6d8b4ee3cb94ed72ac",
+    "reviewer": "site-review-yhAvfX8QzX133yLkSyzIp4eklxoXjTZwAKu9odqcoI8",
+    "source_sha256": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95",
+    "target_digest": "9c9b90e1ebd4821bf737d4c1b99fb9b623808de67c25e20f5ce9ccdd5726ec1f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David J. Meer",
+      "Eric R. Weeks"
+    ],
+    "locator": "arXiv:2308.05006v2, p. 2 introduction (general extremality conjecture), §3.3 pp. 9–10 (two-point identity (43), fifth-order conjecture (44), and two-point parity analysis (45)–(46)), and §4 p. 11 (question about counterexamples). The order-by-order classification formulates the general question for compact support intervals.",
+    "path": "README.md",
+    "prior_credit": "Meer and Weeks derived the two-point moment identity (43), studied odd and even orders inside the two-point family, and asked whether these extrema extend to arbitrary laws. Section 3.3 explicitly states the two fifth-order directions, and §4 asks for counterexamples in general. At the cited fixed TrureTuring commit, BoundedFifthMomentLimit.result proves both one-sided fifth-order inequalities, and BoundedKurtosisLimitRefutation.result refutes the two-sided fourth-order assertion via its first upper bound.",
+    "revision": "d9ea7f332dcb94f699356d6d8b4ee3cb94ed72ac",
+    "sha256": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95"
+  },
+  "source_digest": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95",
+  "sources": {
+    "README.md": {
+      "sha256": "c2290cf89b7b021bae3a78d93de5df70578cade05b3b2e1cd175120e32ce8e95"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Probability.Moments.Basic\n\nopen MeasureTheory\n\n/-- The standardized moment of the mean-zero, variance-one two-point law on\n`{-d, d⁻¹}`, with `d > 0`. This is Eq. (43) with `z = d⁻¹`. -/\nnoncomputable def MeerWeeks.twoPointMoment (n : ℕ) (d : ℝ) : ℝ :=\n  ((-d) ^ n + d ^ 2 * (d⁻¹) ^ n) / (1 + d ^ 2)\n\n/-- At every feasible standardized interval `[-a, b]`, a two-point law\nattains a bound specified by `rel` against all laws with the same moments. -/\ndef MeerWeeks.HasTwoPointBound (n : ℕ) (rel : ℝ → ℝ → Prop) : Prop :=\n  ∀ a b : ℝ, 0 < a → 0 < b → 1 ≤ a * b →\n    ∃ d ∈ Set.Icc b⁻¹ a, ∀ (P : Measure ℝ) [IsProbabilityMeasure P],\n      (∀ᵐ x ∂P, -a ≤ x ∧ x ≤ b) →\n      (∫ x : ℝ, x ∂P) = 0 → (∫ x : ℝ, x ^ 2 ∂P) = 1 →\n      rel (MeerWeeks.twoPointMoment n d) (∫ x : ℝ, x ^ n ∂P)\n\n/-- Classify lower and upper two-point extremality in every order above skewness. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n →\n    MeerWeeks.HasTwoPointBound n (· ≤ ·) ∧\n      (MeerWeeks.HasTwoPointBound n (· ≥ ·) ↔ Odd n)\n",
+    "state": "preparing",
+    "target_digest": "9c9b90e1ebd4821bf737d4c1b99fb9b623808de67c25e20f5ce9ccdd5726ec1f"
+  },
+  "target_id": "proposition"
+}
